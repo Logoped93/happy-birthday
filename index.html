@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>С Днём Рождения! ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Неблокирующая загрузка шрифта -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet" media="print" onload="this.media='all'">
+</head>
+<body>
+
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+    <div class="bg-pattern"></div>
+    <div class="bg-particles" id="bgParticles"></div>
+
+    <audio id="bgMusic" src="music.mp3" loop preload="none"></audio>
+    <button class="music-btn" id="musicBtn" title="Включить или выключить музыку">🔇</button>
+
+    <header class="header">
+        <div class="header-icon">🎁</div>
+        <h1>Твой особенный день ✨</h1>
+        <p>Открывай ячейки по очереди, стирай защитный слой и проходи испытания!</p>
+    </header>
+
+    <main class="calendar-grid" id="calendarGrid"></main>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-card">
+            <button class="close-btn" id="closeModal">&times;</button>
+            <span class="badge" id="modalBadge">Этап 1 из 9</span>
+            <h2 id="modalTitle">Заголовок</h2>
+            
+            <div class="modal-photo-wrap" id="modalPhotoWrap" style="display: none;">
+                <img id="modalPhoto" src="" alt="Наше воспоминание">
+            </div>
+
+            <p class="story-text" id="modalText">Текст...</p>
+            
+            <div class="quiz-section" id="quizSection">
+                <p class="question-text" id="questionText"></p>
+                <p class="scratch-hint">👆 Потри карточки ниже, чтобы увидеть варианты</p>
+                <div class="options-grid" id="optionsGrid"></div>
+                <p class="feedback-msg" id="feedbackMsg"></p>
+            </div>
+
+            <div class="game-section" id="gameSection" style="display: none;">
+                <div id="gameContainer"></div>
+                <p class="feedback-msg" id="gameFeedbackMsg"></p>
+            </div>
+
+            <div class="gift-section" id="giftSection" style="display: none;">
+                <a id="giftLink" href="#" target="_blank" rel="noopener noreferrer" class="qr-card-link">
+                    <div class="qr-box">
+                        <img id="qrImage" src="quest-photos/qr.jpg" alt="Секретный QR-код">
+                        <span class="qr-tap-badge">👆 Нажми на QR, чтобы забрать сюрприз</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Асинхронная загрузка конфетти, чтобы не задерживать старт -->
+    <script src="https://jsdelivr.net" defer></script>
+    <script src="script.js" defer></script>
+</body>
+</html>
